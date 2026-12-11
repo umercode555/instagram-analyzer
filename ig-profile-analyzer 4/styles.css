@@ -1,0 +1,35 @@
+/* Page-level styles: thumbnail overlays only. The control bar lives in a Shadow DOM (see ui.js). */
+.iga-ov {
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  display: flex; flex-direction: column; justify-content: space-between;
+  box-sizing: border-box; padding: 5px;
+  font: 600 clamp(9px, 0.95vw, 11px)/1.25 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: #fff; text-align: left; letter-spacing: 0.1px;
+}
+.iga-ov .iga-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 4px; }
+.iga-ov .iga-rank, .iga-ov .iga-type {
+  background: rgba(10, 12, 16, 0.82); padding: 2px 6px; border-radius: 6px; line-height: 1.3;
+}
+.iga-ov .iga-rank { font-weight: 800; pointer-events: auto; cursor: help; }
+.iga-ov .iga-type { font-weight: 700; font-size: 0.92em; opacity: 0.95; }
+.iga-ov .iga-bot {
+  display: flex; flex-direction: column; gap: 3px;
+  background: rgba(10, 12, 16, 0.80); border-radius: 8px; padding: 4px 6px;
+  backdrop-filter: blur(2px);
+}
+.iga-ov .iga-grid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; row-gap: 1px; }
+.iga-ov .iga-m { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.iga-ov .iga-foot { display: flex; justify-content: space-between; align-items: center; gap: 6px; opacity: 0.95; }
+.iga-ov .iga-date { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.iga-ov .iga-link {
+  pointer-events: auto; cursor: pointer; text-decoration: underline; white-space: nowrap; color: #9fc0ff; font-weight: 700;
+}
+.iga-ov .iga-link:hover, .iga-ov .iga-link:focus-visible { color: #fff; outline: none; }
+a.iga-nothumb { background: #1a1d24; }
+a.iga-nothumb img { visibility: hidden; }
+
+/* Sorted view (mirror of Instagram's grid). Native grid is only hidden, never edited. */
+[data-iga-hidden] { display: none !important; }
+#iga-grid { display: grid; grid-template-columns: repeat(var(--iga-cols, 3), minmax(0, 1fr)); gap: var(--iga-gap, 2px); width: 100%; }
+#iga-grid .iga-cell { position: relative; display: block; overflow: hidden; background: #1a1d24; aspect-ratio: 1 / var(--iga-ar, 1.333); content-visibility: auto; contain-intrinsic-size: auto 300px; }
+#iga-grid .iga-cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }

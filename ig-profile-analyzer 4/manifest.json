@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "IG Profile Analyzer",
+  "version": "1.0.2",
+  "description": "Reorders the original Instagram profile grid by likes, comments, views and date. Shows exact metrics on every thumbnail, posting trends and a TXT report.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "IG Profile Analyzer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "parser.js",
+        "injected.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "guard.js",
+        "parser.js",
+        "analytics.js",
+        "report.js",
+        "sorter.js",
+        "overlay.js",
+        "ui.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
